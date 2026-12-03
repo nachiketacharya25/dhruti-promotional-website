@@ -1,0 +1,103 @@
+.wrap { display: grid; gap: 1rem; }
+
+.spine {
+  position: relative;
+  display: grid;
+  padding-left: 1.75rem;
+  max-width: 36rem;
+}
+
+/* Base: the dashed track. Fill: the solid line that grows with progress. Both
+   run between the first and last node centres (half a row in from each end). */
+.spine::before,
+.spine::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 1.375rem;
+  bottom: 1.375rem;
+  border-left: 1px dashed var(--color-driftwood);
+}
+
+.spine::after {
+  border-left: 1px solid var(--color-warm-cream);
+  transform-origin: top;
+  transform: scaleY(var(--fill, 0));
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 2.75rem;
+  color: var(--color-cream-muted);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: 1.1;
+  text-align: left;
+  text-transform: uppercase;
+  transition: color var(--dur-mid) var(--ease-out);
+}
+
+/* The node: the logo's own square, turned to a diamond. */
+.row::before {
+  content: '';
+  position: absolute;
+  left: -1.75rem;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: var(--color-walnut-shadow);
+  border: 1px solid var(--color-driftwood);
+  transform: rotate(45deg);
+  transition:
+    transform var(--dur-mid) var(--ease-out),
+    background-color var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out);
+}
+
+.row[data-passed]::before { border-color: var(--color-warm-cream); }
+
+.row[aria-pressed='true'] { color: var(--color-warm-cream); }
+.row[aria-pressed='true']::before {
+  background: var(--color-warm-cream);
+  border-color: var(--color-warm-cream);
+  transform: rotate(45deg) scale(1.55);
+}
+
+.row:hover { color: var(--color-warm-cream); }
+
+.label {
+  text-decoration: underline dashed transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color var(--dur-mid) var(--ease-out);
+}
+.row[aria-pressed='true'] .label { text-decoration-color: var(--color-warm-cream); }
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-cream-muted);
+}
+.hint::before {
+  content: '';
+  width: 1.5rem;
+  border-top: 1px dashed currentColor;
+  animation: nudge 1.8s var(--ease-out) infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50% { transform: translateX(0.5rem); opacity: 1; }
+}
+
+@media (min-width: 72rem) and (max-height: 50rem) {
+  .row { min-height: 2.25rem; }
+  .spine::before, .spine::after { top: 1.125rem; bottom: 1.125rem; }
+}

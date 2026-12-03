@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48" fill="none">
+  <g transform="translate(4 8) scale(1)" stroke="#ffedd7" stroke-width="1.5">
+    <path d="M5 4H15a12 12 0 0 1 0 24H5Z"/>
+    <path d="M5 10H14.5a6 6 0 0 1 0 12H5"/>
+    <rect x="12" y="13.25" width="5.5" height="5.5" fill="#ffedd7" stroke="none"/>
+  </g>
+  <text x="48" y="31" fill="#ffedd7" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="1">DHRUTI</text>
+</svg>

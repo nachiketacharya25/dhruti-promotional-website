@@ -1,0 +1,10 @@
+/* Fixed behind the whole page. z-index 0 with <main> at 1, so section text
+   always sits over the object. */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.field canvas { display: block; }

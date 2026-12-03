@@ -1,0 +1,220 @@
+import type { Theme, ThemeId } from './types';
+
+/**
+ * A theme is an art direction, not a colour preset.
+ *
+ * Two groups of fields:
+ *
+ *   COLOUR      polarity / surfaceLift / tint / chroma feed resolve(), which
+ *               maps the selected palette into this theme's ground.
+ *
+ *   PRESENTATION scroll / hero / nav / surface / motion / density select whole
+ *               compositions from the variant registry. Changing a theme can
+ *               therefore change the page's structure and its DOM, not just
+ *               its variables.
+ *
+ * `artDirected: false` marks a direction that is specified but not yet built.
+ * Such a theme stays selectable and coherent by borrowing a neighbouring
+ * composition, rather than claiming an identity it does not have.
+ */
+export const THEMES: readonly Theme[] = [
+  {
+    id: 'editorial-dark',
+    label: 'Editorial Dark',
+    note: 'The house identity · graphite, hairlines, restraint',
+    polarity: 'dark',
+    surfaceLift: 0.04,
+    tint: 0.10,
+    chroma: 1,
+    scroll: 'continuous',
+    // Was 'stacked'. Pinned full-viewport scenes made the house identity read
+    // as a slide deck — one idea per screen, a transition between each. A
+    // promotional site for an engineering firm should read as a document.
+    // The stacked model is kept as an art direction on Cyber Quant.
+    hero: 'default',
+    nav: 'default',
+    surface: 'hairline',
+    motion: 'precise',
+    density: 'medium',
+    field: true,
+    artDirected: true,
+  },
+  {
+    id: 'retro-80s',
+    label: 'Retro 80s',
+    note: 'Window chrome, isometric blocks, arcade colour',
+    polarity: 'light',
+    surfaceLift: 0.03,
+    tint: 0.30,
+    chroma: 1.45,
+    scroll: 'framed',
+    hero: 'retro',
+    nav: 'browser',
+    surface: 'window',
+    motion: 'stepped',
+    density: 'medium',
+    field: false,
+    artDirected: true,
+  },
+  {
+    id: 'glass',
+    label: 'Glass',
+    note: 'Atmospheric environment, floating translucent panels',
+    polarity: 'dark',
+    surfaceLift: 0.12,
+    tint: 0.26,
+    chroma: 1.1,
+    scroll: 'parallax',
+    hero: 'atmospheric',
+    nav: 'floating',
+    surface: 'glass',
+    motion: 'fluid',
+    density: 'low',
+    field: true,
+    artDirected: true,
+  },
+  {
+    id: 'neo-brutalist',
+    label: 'Neo-Brutalist',
+    note: 'Oversized type, hard divisions, untreated blocks',
+    polarity: 'light',
+    surfaceLift: 0.02,
+    tint: 0.06,
+    chroma: 1.35,
+    scroll: 'snap',
+    hero: 'poster',
+    nav: 'editorial',
+    surface: 'block',
+    motion: 'sharp',
+    density: 'high',
+    field: false,
+    artDirected: true,
+  },
+
+  // ---- specified, not yet art-directed (next pass) ----
+  {
+    id: 'swiss-editorial',
+    label: 'Swiss Editorial',
+    note: 'Strict grid, precise alignment, typographic system',
+    polarity: 'light',
+    surfaceLift: 0.03,
+    tint: 0.04,
+    chroma: 0.95,
+    scroll: 'stacked',
+    hero: 'grid',
+    nav: 'grid',
+    surface: 'rule',
+    motion: 'precise',
+    density: 'low',
+    field: false,
+    artDirected: false,
+  },
+  {
+    id: 'newspaper',
+    label: 'Newspaper',
+    note: 'Financial press · columns, rules, serif heads',
+    polarity: 'light',
+    surfaceLift: 0.04,
+    tint: 0.10,
+    chroma: 0.85,
+    scroll: 'continuous',
+    hero: 'masthead',
+    nav: 'masthead',
+    surface: 'paper',
+    motion: 'editorial',
+    density: 'high',
+    field: false,
+    artDirected: false,
+  },
+  {
+    id: 'cyber-quant',
+    label: 'Cyber Quant',
+    note: 'Computational canvas, node networks, technical modules',
+    polarity: 'dark',
+    surfaceLift: 0.05,
+    tint: 0.18,
+    chroma: 1.4,
+    scroll: 'stacked',
+    hero: 'default',
+    nav: 'default',
+    surface: 'module',
+    motion: 'data',
+    density: 'high',
+    field: true,
+    artDirected: false,
+  },
+  {
+    id: 'soft-luxury',
+    label: 'Soft Luxury',
+    note: 'Warm neutrals, air, cinematic calm',
+    polarity: 'light',
+    surfaceLift: 0.05,
+    tint: 0.14,
+    chroma: 0.7,
+    scroll: 'continuous',
+    hero: 'default',
+    nav: 'default',
+    surface: 'soft',
+    motion: 'cinematic',
+    density: 'low',
+    field: false,
+    artDirected: false,
+  },
+  {
+    id: 'terminal',
+    label: 'Terminal',
+    note: 'Command line, monospace, system boot',
+    polarity: 'dark',
+    surfaceLift: 0.03,
+    tint: 0.16,
+    chroma: 1.3,
+    scroll: 'framed',
+    hero: 'boot',
+    nav: 'command',
+    surface: 'terminal',
+    motion: 'typed',
+    density: 'medium',
+    field: true,
+    artDirected: false,
+  },
+  {
+    id: 'organic',
+    label: 'Organic',
+    note: 'Curved masks, flowing forms, editorial art',
+    polarity: 'light',
+    surfaceLift: 0.06,
+    tint: 0.18,
+    chroma: 0.9,
+    scroll: 'continuous',
+    hero: 'default',
+    nav: 'default',
+    surface: 'soft',
+    motion: 'fluid',
+    density: 'low',
+    field: false,
+    artDirected: false,
+  },
+  {
+    id: 'future-institutional',
+    label: 'Future Institutional',
+    note: 'Deep navy, precise geometry, enterprise restraint',
+    polarity: 'dark',
+    surfaceLift: 0.06,
+    tint: 0.26,
+    chroma: 0.9,
+    scroll: 'stacked',
+    hero: 'default',
+    nav: 'default',
+    surface: 'hairline',
+    motion: 'precise',
+    density: 'medium',
+    field: true,
+    artDirected: false,
+  },
+] as const;
+
+export const THEME_BY_ID = Object.fromEntries(
+  THEMES.map((t) => [t.id, t]),
+) as Record<ThemeId, Theme>;
+
+export const DEFAULT_THEME: ThemeId = 'editorial-dark';

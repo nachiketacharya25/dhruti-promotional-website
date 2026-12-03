@@ -1,0 +1,49 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; /* 44px touch target */
+  font-family: inherit;
+  font-size: var(--text-body-sm);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+/* Filled: ink on the stock, the one solid action per section. */
+.primary {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-button);
+  background: var(--color-ink-black);
+  color: var(--color-parchment);
+  border: 1px solid var(--color-ink-black);
+}
+.primary:hover { background: var(--color-pure-black); border-color: var(--color-pure-black); }
+
+/* Outlined: the hairline does the work. */
+.secondary {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-ink-black);
+  background: transparent;
+  color: var(--color-ink-black);
+}
+.secondary:hover { background: var(--color-ink-black); color: var(--color-parchment); }
+
+/* Editorial hyperlink: no container, the underline is the affordance. */
+.ghost {
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ghost:hover { color: var(--color-pure-black); }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }

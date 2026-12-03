@@ -1,0 +1,20 @@
+.wrap { display: block; }
+
+.svg { display: block; width: 100%; height: auto; }
+
+.datum { stroke: var(--line); stroke-width: 1; }
+
+.outline {
+  stroke: var(--ds-chart-2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.fill { fill: url(#payoff-fade); transition: opacity 500ms ease; }
+
+.leg { stroke: var(--text-lo); stroke-width: 1; transition: opacity 300ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fill, .leg { transition: none; }
+}

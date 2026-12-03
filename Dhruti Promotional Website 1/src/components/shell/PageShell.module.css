@@ -1,0 +1,84 @@
+/* ============================================================
+   FLOW SCROLL MODELS
+
+   One implementation, four behaviours. Everything here is opt-in per model so
+   a theme gets its structure without a bespoke scroll engine to maintain.
+   ============================================================ */
+
+.flow { position: relative; z-index: 1; }
+
+.heroBand { position: relative; min-height: 100svh; display: flex; align-items: center; }
+.heroBand > [data-scene-inner] { width: 100%; padding-block: calc(var(--nav-h) + 2rem) 4rem; }
+
+.band { position: relative; }
+
+.bandInner { padding-block: clamp(4rem, 9vw, 7.5rem); }
+
+/* Rules between bands, drawn rather than bordered so they never consume the
+   band's own height. */
+.band + .band::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: var(--ds-border-w);
+  background: var(--ds-border);
+}
+
+/* ---------- continuous ----------
+   Ordinary reading flow.
+
+   The padding here used to be clamp(4.5rem, 10vw, 9rem) — 144px top and
+   bottom at desktop, so 288px of empty ground between every section and
+   roughly a third of each one's height. Content islands separated by equal
+   seas of space is the shape of a slide deck, whatever the scroll model does.
+
+   Now the space is weighted: a section that opens a new part of the argument
+   gets the full measure above it, one that elaborates on the section before
+   it sits closer. That difference is the page's structure made visible. */
+.flow[data-model='continuous'] .bandInner { padding-block: clamp(3.25rem, 5.5vw, 5rem); }
+
+.flow[data-model='continuous'] [data-lead='minor'] .bandInner {
+  padding-top: clamp(2rem, 3.25vw, 3rem);
+}
+
+/* ...and no rule above it either. A section that elaborates on the one before
+   it is not a new part of the document; the closer spacing already says they
+   belong together, and a divider between every single band is what turns a
+   page into a stack of cards. */
+.flow[data-model='continuous'] [data-lead='minor']::before { display: none; }
+
+/* ---------- framed ----------
+   The window frame is a fixed overlay, not a scroll container: nesting a
+   scroller here would break anchor links and strand keyboard users. */
+.flow[data-model='framed'] { padding: var(--ds-frame-w, 0px); }
+
+/* ---------- parallax ----------
+   Bands sit above a fixed environment and travel at their own rate. The
+   translate is applied by JS to --band-shift so it stays one composited
+   transform per band. */
+.flow[data-model='parallax'] .band { will-change: transform; }
+.flow[data-model='parallax'] .bandInner {
+  transform: translate3d(0, var(--band-shift, 0px), 0);
+}
+
+/* ---------- snap ----------
+   Hard stops between full blocks. Uses the viewport scroller via
+   scroll-snap-type on the container, so Lenis and anchor links keep working. */
+.flow[data-model='snap'] { scroll-snap-type: y proximity; }
+.flow[data-model='snap'] .band,
+.flow[data-model='snap'] .heroBand {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+.flow[data-model='snap'] .bandInner { width: 100%; padding-block: calc(var(--nav-h) + 2rem) 3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Snapping fights assistive scrolling and parallax is pure motion. */
+  .flow[data-model='snap'] { scroll-snap-type: none; }
+  .flow[data-model='parallax'] .bandInner { transform: none; }
+}

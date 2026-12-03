@@ -1,0 +1,70 @@
+.hero {
+  min-height: 100svh;
+  display: flex;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-block: calc(var(--nav-h) + 2rem) 2.5rem;
+}
+
+.head { display: grid; gap: 1.5rem; }
+
+/* The one line on the page allowed to run at full heading-lg size. */
+.headline { max-width: 14ch; }
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* A project card: bone cream, no border, the directional ink shadow. */
+.card {
+  display: grid;
+  gap: 0.875rem;
+  width: min(100%, 28rem);
+  padding: var(--card-padding);
+  border-radius: var(--radius-card);
+  background: var(--color-bone-cream);
+  box-shadow: var(--shadow-card);
+}
+
+/* The drop cap: the only typographic flourish body text is allowed. */
+.lede::first-letter {
+  float: left;
+  margin: 0.05em 0.05em 0 0;
+  font-family: var(--font-display);
+  /* Three lines of body deep. */
+  font-size: 4.85em;
+  font-weight: var(--weight-display);
+  line-height: 0.76;
+  text-transform: uppercase;
+}
+
+.aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 39.99rem) {
+  .aside { gap: 1.25rem; }
+  .actions { flex-direction: column; align-items: stretch; }
+}
+
+@media (min-width: 72rem) {
+  .inner { padding-right: calc(var(--gutter) + 1.5rem); }
+}

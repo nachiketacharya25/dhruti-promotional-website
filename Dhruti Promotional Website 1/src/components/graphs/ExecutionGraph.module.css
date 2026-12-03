@@ -1,0 +1,126 @@
+.wrap { display: grid; gap: 1.75rem; }
+
+/* The diagram is wide by nature. Rather than reflowing it into a second
+   mobile layout, it keeps one geometry and scrolls horizontally below its
+   natural width — the readout underneath stays full-width and legible. */
+.canvas {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  margin-inline: calc(var(--ds-border-w) * -1);
+  padding: 0.5rem;
+}
+
+.svg { display: block; width: 100%; min-width: 42rem; height: auto; overflow: visible; }
+
+.hint { display: none; }
+
+/* Where the diagram is wider than the column, the right edge is faded so the
+   cut reads as "there is more" rather than as a clipped drawing, and the hint
+   line says what to do about it. Above this width nothing pans, so neither
+   appears. */
+@media (max-width: 47.99rem) {
+  .canvas {
+    -webkit-mask-image: linear-gradient(to right, #000 0 92%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0 92%, transparent 100%);
+  }
+
+  .hint {
+    display: block;
+    margin: -0.75rem 0 0;
+    font-size: calc(0.6875rem * var(--ds-type-scale));
+    letter-spacing: 0.04em;
+    color: var(--text-lo);
+  }
+}
+
+/* ---- edges ---------------------------------------------------------- */
+
+.edges { pointer-events: none; }
+
+.edge {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  fill: none;
+  transition: stroke 220ms ease, stroke-width 220ms ease;
+}
+
+.edge[data-lit] { stroke: var(--ds-chart-1); stroke-width: 1.5; }
+
+.rest { fill: var(--line-strong); }
+.live { fill: var(--ds-chart-1); }
+
+/* ---- nodes ---------------------------------------------------------- */
+
+.node { cursor: pointer; transition: opacity 400ms ease; }
+
+.node rect {
+  rx: var(--ds-radius);
+  fill: var(--ink-050);
+  stroke: var(--line-strong);
+  stroke-width: var(--ds-border-w);
+  transition: stroke 220ms ease, fill 220ms ease;
+}
+
+.node text {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  fill: var(--text-mid);
+  transition: fill 220ms ease;
+}
+
+/* The support plane is drawn quieter than the order path, so the spine of the
+   system reads first and the services around it read second. */
+.node[data-kind='support'] rect { fill: transparent; stroke-dasharray: 3 3; }
+
+.node[data-active] rect { fill: var(--ds-accent-soft); stroke: var(--ds-chart-1); stroke-dasharray: none; }
+.node[data-active] text { fill: var(--text-hi); }
+
+.node:focus { outline: none; }
+.node:focus-visible rect { stroke: var(--ds-accent); stroke-width: 2; }
+
+/* ---- readout -------------------------------------------------------- */
+
+.readout {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--measure);
+  padding-left: 1.25rem;
+  border-left: calc(var(--ds-border-w) * 2) solid var(--ds-chart-1);
+}
+
+.readoutHead { display: flex; align-items: baseline; gap: 0.875rem; flex-wrap: wrap; }
+
+.readoutTitle {
+  margin: 0;
+  font-size: calc(1.0625rem * var(--ds-type-scale));
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-hi);
+}
+
+.kind {
+  font-size: calc(0.625rem * var(--ds-type-scale));
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: var(--ds-label-case);
+  color: var(--text-lo);
+}
+
+.readoutBody { margin: 0; font-size: 0.9375rem; line-height: 1.7; color: var(--text-mid); }
+
+.caption { margin: 0; font-size: 0.75rem; line-height: 1.6; color: var(--text-lo); }
+
+/* The readout turns from a stack into a row once there is width for it: in a
+   viewport-locked scene, two saved lines under the diagram is the difference
+   between fitting and clipping. */
+@media (min-width: 64rem) {
+  .readout { max-width: none; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 2rem; row-gap: 0.5rem; align-content: start; }
+  .readoutHead { flex-direction: column; gap: 0.25rem; align-items: flex-start; }
+  .readoutBody { grid-column: 2; grid-row: 1; }
+  .caption { grid-column: 2; grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge, .node, .node rect, .node text { transition: none; }
+}

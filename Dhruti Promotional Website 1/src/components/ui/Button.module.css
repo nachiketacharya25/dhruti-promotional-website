@@ -1,0 +1,67 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 2.875rem;
+  padding: 0 1.5rem;
+  overflow: hidden;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: var(--ds-border-w) solid var(--line-strong);
+  border-radius: var(--ds-radius);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.label { position: relative; z-index: 1; }
+
+.mark {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  /* Nudged rather than travelling: a long slide turns a cue into an animation
+     and starts competing with the label for attention. */
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.btn:hover .mark,
+.btn:focus-visible .mark { transform: translateX(3px); }
+
+/* Hairline sweep on hover — the only "effect" a button gets. */
+.sweep {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.btn:hover .sweep,
+.btn:focus-visible .sweep { transform: scaleX(1); }
+
+.primary { color: var(--ink-000); background: var(--text-hi); border-color: var(--text-hi); }
+.primary .sweep { background: var(--signal); }
+.primary:hover, .primary:focus-visible { color: var(--ds-text-on-accent); border-color: var(--ds-accent); }
+
+.secondary { color: var(--text-hi); background: transparent; }
+.secondary .sweep { background: var(--ds-overlay); }
+.secondary:hover, .secondary:focus-visible { border-color: var(--ds-accent); color: var(--ds-text); }
+
+.ghost { color: var(--text-mid); border-color: transparent; padding: 0; min-height: 0; }
+.ghost:hover, .ghost:focus-visible { color: var(--text-hi); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep { display: none; }
+  .btn, .mark { transition: none; }
+  .btn:hover .mark, .btn:focus-visible .mark { transform: none; }
+}

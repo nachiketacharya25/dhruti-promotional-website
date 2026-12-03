@@ -1,0 +1,98 @@
+.nav {
+  position: fixed;
+  top: 0.875rem;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* The nav itself is the floating object, not the bar behind it. */
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-text);
+}
+
+.mark { width: 10px; height: 10px; border-radius: 999px; background: var(--ds-accent); }
+
+.links {
+  display: none;
+  margin-left: auto;
+  gap: 0.25rem;
+  padding: 0.3125rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ds-text) 12%, transparent);
+  background: color-mix(in srgb, var(--ds-surface) 38%, transparent);
+  backdrop-filter: blur(20px) saturate(1.3);
+}
+
+.link {
+  padding: 0.4375rem 0.875rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ds-text-muted);
+  transition: background-color var(--dur-mid) var(--ease-out), color var(--dur-mid) var(--ease-out);
+}
+
+.link:hover, .link:focus-visible {
+  color: var(--ds-text);
+  background: color-mix(in srgb, var(--ds-text) 8%, transparent);
+}
+
+.cta {
+  display: none;
+  align-items: center;
+  height: 2.375rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.cta:hover, .cta:focus-visible { transform: translateY(-1px); }
+
+.toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ds-surface) 42%, transparent);
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+}
+
+.toggleBars { display: grid; gap: 4px; width: 16px; }
+.toggleBars i { display: block; height: 1.5px; border-radius: 2px; background: var(--ds-text); }
+
+@media (min-width: 64rem) {
+  .links { display: flex; }
+  .cta { display: inline-flex; }
+  .toggle { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .cta { transition: none; }
+}

@@ -1,0 +1,125 @@
+.count {
+  font-variant-numeric: tabular-nums;
+  min-width: 1.4em;
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--color-warm-cream);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.panel { display: grid; gap: 1.25rem; }
+.panel[hidden] { display: none; }
+
+/* ---------- module chips ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips li {
+  animation: chip-in 0.6s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms + 120ms);
+}
+
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(0.75rem) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.chip {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--color-driftwood);
+  border-radius: var(--radius-ghost);
+  color: var(--color-cream-muted);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-align: left;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--color-warm-cream);
+  color: var(--color-warm-cream);
+}
+
+/* Picked: the chip fills, like the cube it feeds. */
+.chip[data-on] {
+  background: var(--color-warm-cream);
+  border-color: var(--color-warm-cream);
+  color: var(--color-walnut-shadow);
+}
+
+/* ---------- build tray ---------- */
+
+.dock {
+  position: sticky;
+  bottom: 1.5rem;
+  z-index: 60;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dock .tray {
+  position: absolute;
+  bottom: 0;
+}
+
+/* Inside the pinned viewport: pinned to its bottom edge. */
+.dockPinned {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.tray {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  max-width: calc(100vw - 2 * var(--gutter));
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  border: 1px solid var(--color-cork-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-walnut-shadow);
+  pointer-events: auto;
+}
+
+.trayInfo {
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.trayClear {
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  padding-block: 0.75rem;
+}
+.trayClear:hover { text-decoration-style: dashed; }
+
+@media (max-width: 39.99rem) {
+  .tray { border-radius: var(--radius-card); padding: 0.75rem; }
+}

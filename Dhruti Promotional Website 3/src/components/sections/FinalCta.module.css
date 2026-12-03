@@ -1,0 +1,26 @@
+.note {
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  color: var(--color-cream-muted);
+}
+
+.direct {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-cork-border);
+}
+
+.direct dd {
+  margin-top: 0.25rem;
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.direct a { border-bottom: 1px dashed transparent; }
+.direct a:hover { border-bottom-color: currentColor; }
+
+/* Ember: editorial credit only — this is the one link that earns it. */
+.ember { color: var(--color-ember-accent); }

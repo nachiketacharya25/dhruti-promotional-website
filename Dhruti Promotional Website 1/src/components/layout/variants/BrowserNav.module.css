@@ -1,0 +1,85 @@
+.bar {
+  position: fixed;
+  top: var(--ds-frame-w, 0px);
+  left: var(--ds-frame-w, 0px);
+  right: var(--ds-frame-w, 0px);
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: var(--ds-accent-3);
+  border-bottom: 3px solid var(--ds-text);
+  /* The bar is an accent fill, so everything on it reads against that fill and
+     not against the page ground. Without this the links went dark-on-dark
+     whenever a palette resolved accent-3 to a deep tone. */
+  color: var(--ds-text-on-accent-3);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+.brand {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.links { display: none; margin-inline: auto; gap: 1.75rem; }
+
+.link {
+  position: relative;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: inherit;
+  padding-block: 0.25rem;
+}
+
+/* Stepped underline rather than a slide — the theme's motion language. */
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 120ms steps(3, end);
+}
+
+.link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+
+/* Window controls: decorative chrome, deliberately not interactive. */
+.controls { display: none; gap: 5px; }
+
+.controls i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  background: var(--ds-surface);
+}
+
+.toggle {
+  margin-left: auto;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 64rem) {
+  .links { display: flex; }
+  .controls { display: flex; }
+  .toggle { display: none; }
+}

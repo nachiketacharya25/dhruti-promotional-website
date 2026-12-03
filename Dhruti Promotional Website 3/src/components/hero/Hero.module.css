@@ -1,0 +1,51 @@
+.hero {
+  min-height: 100svh;
+  display: flex;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-block: calc(var(--nav-h) + 1.5rem) 2.5rem;
+}
+
+.head { display: grid; gap: 1.25rem; max-width: 80rem; }
+
+/* The hero headline is the wordmark-scale line of the system ("51px+"). */
+.headline {
+  font-size: clamp(2.5rem, 0.6rem + 7.4vw, 6.75rem);
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Attribution card: 12px radius, dashed divider, translucent walnut so the
+   surface reads faintly through it. Flat — no blur, no shadow. */
+.card {
+  display: grid;
+  gap: 0.875rem;
+  width: min(100%, 26rem);
+  padding: 1.5rem;
+  border: 1px solid var(--color-cork-border);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-walnut-shadow) 72%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 72rem) {
+  .inner { padding-right: calc(var(--gutter) + 1.5rem); }
+}

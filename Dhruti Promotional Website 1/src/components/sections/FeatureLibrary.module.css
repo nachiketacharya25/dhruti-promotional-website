@@ -1,0 +1,244 @@
+.note {
+  max-width: 52rem;
+  margin-bottom: 1.75rem;
+  padding-left: 1.25rem;
+  border-left: calc(var(--ds-border-w) * 2) solid var(--signal);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-mid);
+}
+
+.browser { display: grid; gap: 1.5rem; border-top: var(--ds-border-w) solid var(--line); padding-top: 1.5rem; }
+
+/* ---------- group rail ---------- */
+
+.rail { display: grid; gap: 1px; align-content: start; background: var(--line); }
+
+.railItem {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8125rem 0.875rem;
+  background: var(--ink-000);
+  cursor: pointer;
+  text-align: left;
+  border-left: calc(var(--ds-border-w) * 2) solid transparent;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+
+.railItem:hover, .railItem:focus-visible { background: var(--ink-050); }
+.railItem[data-active] { background: var(--ink-050); border-left-color: var(--signal); }
+
+.railNum {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-lo);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.railItem[data-active] .railNum { color: var(--signal); }
+
+.railLabel {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-lo);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.railItem[data-active] .railLabel,
+.railItem:hover .railLabel,
+.railItem:focus-visible .railLabel { color: var(--text-hi); }
+
+/* Count of modules already picked in that group. */
+.railCount {
+  min-width: 1.25rem;
+  height: 1.25rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--ink-000);
+  background: var(--exec);
+}
+
+.railCount:empty { background: none; }
+
+/* ---------- module panel ---------- */
+
+.panels { display: grid; }
+
+/* Hidden panels still occupy the HTML; `hidden` keeps them out of the layout
+   and the accessibility tree. */
+.panel { display: grid; gap: 1.25rem; align-content: start; animation: swap var(--dur-mid) var(--ease-out); }
+.panel[hidden] { display: none; }
+
+.panelLede { max-width: 46ch; font-size: 0.875rem; line-height: 1.6; color: var(--text-lo); }
+
+.items {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@keyframes swap {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.625rem 0.5rem 0;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.item:hover, .item:focus-visible { background: var(--ds-overlay-weak); }
+
+.check {
+  position: relative;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-top: 0.25rem;
+  border: var(--ds-border-w) solid var(--line-strong);
+  border-radius: var(--ds-radius);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+
+/* exec = confirmed action, the same meaning it carries in the hero field. */
+.item[data-on] .check { border-color: var(--exec); background: var(--exec); }
+
+.check::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink-000);
+  clip-path: polygon(14% 48%, 38% 72%, 86% 20%, 96% 32%, 38% 92%, 4% 58%);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.item[data-on] .check::after { opacity: 1; }
+
+.itemLabel {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-mid);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.item:hover .itemLabel,
+.item:focus-visible .itemLabel,
+.item[data-on] .itemLabel { color: var(--text-hi); }
+
+.closing { max-width: 48rem; font-size: 0.8125rem; line-height: 1.6; color: var(--text-lo); }
+
+/* ---------- build tray ---------- */
+
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: color-mix(in srgb, var(--ink-050) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border: var(--ds-border-w) solid var(--line-strong);
+  border-radius: var(--ds-radius);
+  animation: trayIn var(--dur-mid) var(--ease-out);
+}
+
+@keyframes trayIn {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.trayInfo { display: flex; align-items: baseline; gap: 0.75rem; }
+.trayCount { font-size: 1.125rem; font-weight: 700; color: var(--exec); letter-spacing: -0.02em; }
+
+.trayLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+}
+
+.trayActions { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
+
+.trayClear {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.trayClear:hover, .trayClear:focus-visible { color: var(--text-hi); }
+
+.trayCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1.125rem;
+  background: var(--text-hi);
+  color: var(--ink-000);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.trayCta:hover, .trayCta:focus-visible { background: var(--exec); }
+
+@media (min-width: 48rem) {
+  .items { grid-template-columns: repeat(2, 1fr); gap: 0.125rem 1.5rem; }
+}
+
+@media (min-width: 64rem) {
+  .browser { grid-template-columns: 19rem 1fr; gap: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .tray { animation: none; }
+}
+
+/* ---- micro-interaction audit -------------------------------------------
+   Every hover state below has a focus-visible twin and a pressed state.
+   Hover-only styling left keyboard users with the global focus ring and no
+   response from the control itself; nothing had a press at all, which is what
+   made clicks feel like they landed on a picture of a button. */
+
+.railItem, .item, .trayClear, .trayCta {
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.railItem:active, .trayClear:active, .trayCta:active { transform: translateY(1px); }
+
+/* Modules nudge sideways instead: they sit in a list of rules, and a vertical
+   press in a dense column reads as the row jumping. */
+.item:active { transform: translateX(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .railItem, .item, .trayClear, .trayCta { transition: none; }
+  .railItem:active, .item:active, .trayClear:active, .trayCta:active { transform: none; }
+}

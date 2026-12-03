@@ -1,0 +1,129 @@
+.layout { display: none; }
+
+/* Capped and padded: the node labels sit on the ring and extend past it, so
+   the stage needs room around the circle or they clip at the column edge. */
+.stage {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 3rem;
+}
+
+.plane {
+  position: relative;
+  aspect-ratio: 1;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 600ms var(--ease-out);
+}
+
+.links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.links line { transition: stroke var(--dur-mid) var(--ease-out), stroke-width var(--dur-mid) var(--ease-out); }
+
+.centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translateZ(30px);
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--ink-000);
+  border: var(--ds-border-w) solid var(--line-strong);
+  border-radius: var(--ds-radius);
+  transition: border-color var(--dur-mid) var(--ease-out);
+  white-space: nowrap;
+}
+
+.centre[data-lit] { border-color: var(--signal); }
+
+.centreDot { width: 7px; height: 7px; background: var(--signal); }
+
+.centreLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-hi);
+}
+
+.nodes { margin: 0; padding: 0; list-style: none; }
+
+.nodeWrap { position: absolute; transform: translate(-50%, -50%) translateZ(55px); }
+
+.node {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink-050);
+  border: var(--ds-border-w) solid var(--line);
+  border-radius: var(--ds-radius);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-mid);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+
+.node[data-active] {
+  border-color: var(--signal);
+  color: var(--text-hi);
+  background: color-mix(in srgb, var(--signal) 14%, var(--ink-050));
+}
+
+.detail {
+  align-self: center;
+  display: grid;
+  gap: 0.875rem;
+  min-height: 9rem;
+  padding-left: 2rem;
+  border-left: var(--ds-border-w) solid var(--line);
+}
+
+.detailTitle { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-hi); }
+.detailBody { max-width: var(--measure); font-size: 0.9375rem; line-height: 1.7; color: var(--text-mid); }
+.detailHint { font-size: 0.875rem; color: var(--text-lo); }
+
+/* ---------- list: the small-screen presentation and the text equivalent ---------- */
+
+.list { display: grid; gap: 1px; margin: 0; background: var(--line); border-block: var(--ds-border-w) solid var(--line); }
+
+.listItem {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem clamp(0rem, 2vw, 1.5rem);
+  background: var(--ink-000);
+  border-left: calc(var(--ds-border-w) * 2) solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.listItem:hover, .listItem:focus-visible { border-left-color: var(--signal); }
+
+.listTerm { font-size: 0.875rem; font-weight: 700; color: var(--text-hi); letter-spacing: 0.02em; }
+.listDesc { margin: 0; font-size: 0.875rem; line-height: 1.65; color: var(--text-mid); }
+
+@media (min-width: 48rem) {
+  .list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 72rem) {
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  /* The constellation replaces the list entirely here. Each node is a button
+     described by the live detail panel, so hiding the list costs nothing in
+     the accessibility tree while keeping the scene inside one viewport. */
+  .list { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plane { transform: none !important; transition: none; }
+}
+
+@media (min-width: 64rem) and (max-height: 56rem) {
+  .stage { padding: 1.5rem; max-width: 26rem; }
+  .detail { min-height: 7rem; }
+}

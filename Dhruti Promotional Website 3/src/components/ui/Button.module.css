@@ -1,0 +1,51 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; /* 44px touch target */
+  font-family: inherit;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+/* Filled pill: Bark Brown on the canvas, the single elevated solid. */
+.primary {
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bark-brown);
+  color: var(--color-warm-cream);
+  border: 1px solid var(--color-bark-brown);
+}
+.primary:hover { background: var(--color-warm-cream); color: var(--color-walnut-shadow); border-color: var(--color-warm-cream); }
+
+/* Outlined ghost: the border does the work. */
+.secondary {
+  padding: 7.5px 20px;
+  border-radius: var(--radius-ghost);
+  border: 1px solid var(--color-warm-cream);
+  background: transparent;
+  color: var(--color-warm-cream);
+}
+.secondary:hover { background: var(--color-warm-cream); color: var(--color-walnut-shadow); }
+
+/* Underlined text: no container, the underline is the affordance. */
+.ghost {
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+.ghost:hover { text-decoration-style: dashed; }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }

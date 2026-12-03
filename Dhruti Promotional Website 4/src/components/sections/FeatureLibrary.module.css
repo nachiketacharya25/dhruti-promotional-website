@@ -1,0 +1,121 @@
+/* The tag: a square ember badge. It appears only once the visitor has picked
+   something, so the page's accent marks their choices rather than ours. */
+.count {
+  font-variant-numeric: tabular-nums;
+  min-width: 1.7em;
+  padding: 0.2em 0.45em;
+  border-radius: var(--radius-tag);
+  background: var(--color-ember-orange);
+  color: var(--color-parchment);
+  font-size: var(--text-micro);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.panel { display: grid; gap: 1.25rem; }
+.panel[hidden] { display: none; }
+
+/* ---------- module chips ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips li {
+  animation: chip-in 0.6s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms + 120ms);
+}
+
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(0.75rem) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.chip {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--color-ink-black);
+  border-radius: var(--radius-button);
+  background: var(--color-parchment);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover { background: var(--color-bone-cream); }
+
+/* Picked: the chip is inked in, like the cube it feeds. */
+.chip[data-on] {
+  background: var(--color-ink-black);
+  color: var(--color-parchment);
+}
+
+/* ---------- build tray ---------- */
+
+.dock {
+  position: sticky;
+  bottom: 1.5rem;
+  z-index: 60;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dock .tray {
+  position: absolute;
+  bottom: 0;
+}
+
+/* Inside the pinned viewport: pinned to its bottom edge. */
+.dockPinned {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.tray {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  max-width: calc(100vw - 2 * var(--gutter));
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border: 1px solid var(--color-ink-black);
+  border-radius: var(--radius-card);
+  background: var(--color-bone-cream);
+  box-shadow: var(--shadow-card);
+  pointer-events: auto;
+}
+
+.trayInfo {
+  font-size: var(--text-caption);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.trayClear {
+  padding-block: 0.75rem;
+  font-size: var(--text-body-sm);
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.trayClear:hover { color: var(--color-pure-black); }
+
+@media (max-width: 39.99rem) {
+  .tray { padding: 0.75rem; }
+}

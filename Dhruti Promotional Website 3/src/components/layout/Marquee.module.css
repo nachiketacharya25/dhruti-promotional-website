@@ -1,0 +1,41 @@
+.band {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-block: 1px dashed var(--color-cork-border);
+  background: var(--color-walnut-shadow);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 48s linear infinite;
+}
+
+.band:hover .track { animation-play-state: paused; }
+
+.run { display: flex; flex: none; }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.1rem 0 1.1rem 2rem;
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A hollow diamond — the mark's own geometry, not a bullet. */
+.sep {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--color-warm-cream);
+  transform: rotate(45deg);
+}
+
+@keyframes slide {
+  to { transform: translateX(-50%); }
+}

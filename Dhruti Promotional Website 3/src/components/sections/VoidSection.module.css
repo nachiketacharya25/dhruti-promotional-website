@@ -1,0 +1,80 @@
+/* Used directly by sections that build their own frame (contact). */
+.void {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--nav-h) + 2rem) 4rem;
+}
+
+/* ---------- section frame ----------
+   A stage section is either `pin` (tall; its viewport sticks while scroll walks
+   through the stages) or `section` (ordinary height). Same inner markup, so
+   switching between them never remounts anything. */
+
+.section { display: block; }
+
+.pin {
+  display: block;
+  /* One viewport of content plus a slice of scroll per stage after the first. */
+  height: calc(100svh + var(--n, 0) * 45svh);
+}
+
+.viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--nav-h) + 2rem) 4rem;
+}
+
+.pin .viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  padding-block: calc(var(--nav-h) + 0.5rem) 2rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.left,
+.right {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+  /* Text is always left-aligned, even when it flanks a centred object. */
+  text-align: left;
+}
+
+.lede { color: var(--color-cream-muted); max-width: 30rem; }
+.note { max-width: 30rem; }
+
+.slot { display: none; }
+
+.detail { display: grid; gap: 0.875rem; }
+.detail[hidden] { display: none; }
+
+/* ---------- desktop: text / object / text ---------- */
+
+@media (min-width: 72rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 36% minmax(0, 1fr);
+    column-gap: var(--element-gap);
+  }
+  .slot { display: block; }
+}
+
+@media (min-width: 90rem) {
+  .grid { grid-template-columns: minmax(0, 1fr) 40% minmax(0, 1fr); }
+}
+
+/* Short laptops: tighten the vertical rhythm rather than clip. */
+@media (min-width: 72rem) and (max-height: 50rem) {
+  .void,
+  .viewport { padding-block: calc(var(--nav-h) + 0.5rem) 1.5rem; }
+  .left, .right { gap: 1rem; }
+}

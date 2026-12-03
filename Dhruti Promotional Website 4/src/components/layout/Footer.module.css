@@ -1,0 +1,63 @@
+.footer {
+  padding-block: 3rem 2rem;
+  border-top: 1px solid var(--color-ink-black);
+  background: var(--color-parchment);
+}
+
+.inner { display: grid; gap: 2.5rem; }
+
+/* A newspaper nameplate: blackletter, mixed case, on its own rule. */
+.nameplate {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-ink-black);
+  font-family: var(--font-gothic);
+  font-size: clamp(5rem, 2rem + 13vw, 9.875rem); /* 158 */
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.004em;
+}
+
+.columns { display: grid; gap: 2.5rem; }
+
+.about { display: grid; gap: 2rem; align-content: start; max-width: 40rem; }
+
+.disclaimerWrap { display: grid; gap: 0.75rem; }
+.disclaimer { color: var(--color-ink-muted); }
+
+.nav {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  align-content: start;
+}
+
+.column { display: grid; gap: 0.875rem; align-content: start; }
+.list { display: grid; gap: 0.375rem; }
+
+/* Editorial hyperlinks: the underline is the affordance. */
+.link {
+  display: inline-block;
+  padding-block: 0.25rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.link:hover { color: var(--color-pure-black); }
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-ink-black);
+}
+
+.legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.legal .link { font-size: var(--text-caption); }
+
+@media (min-width: 64rem) {
+  .columns { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
+  .bottom { justify-content: space-between; }
+}

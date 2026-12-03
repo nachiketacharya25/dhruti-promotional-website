@@ -1,0 +1,84 @@
+.scene {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  /* Opaque by default so it cleanly covers the scene beneath. GSAP clears this
+     to transparent as the scene is covered, revealing the field behind it. */
+  background: color-mix(in srgb, var(--ds-bg) calc(var(--scene-bg, 1) * 100%), transparent);
+}
+
+/* The dividing line is drawn rather than bordered: a border-top is inside the
+   locked 100svh under border-box, so a 2px theme silently lost 2px of usable
+   scene height and clipped its tallest content. */
+.scene::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--ds-border-w);
+  background: var(--ds-border);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scene[data-transparent]::before { display: none; }
+
+.scene[data-transparent] { background: transparent; }
+
+.inner {
+  /* Fills the scene rather than hugging its content. `will-change: transform`
+     makes this the containing block for absolutely positioned children, so a
+     content-height box left the hero's axis labels floating mid-scene and
+     colliding with the CTAs. */
+  width: 100%;
+  height: 100%;
+  max-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: calc(var(--nav-h) + 1.25rem) 2.5rem;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.dwell { height: calc(100svh * var(--dwell, 1)); pointer-events: none; }
+
+@media (min-width: 64rem) and (max-height: 56rem) {
+  .inner { padding-block: calc(var(--nav-h) + 0.5rem) 1.25rem; }
+}
+
+/* Below the stacking breakpoint — narrow OR genuinely short — scenes become
+   ordinary flow. Sticky stacking clips anything taller than the viewport, so
+   falling back is the only safe behaviour when a scene cannot fit. */
+@media (max-width: 63.99rem), (max-height: 40rem) {
+  .scene {
+    position: static;
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+    background: var(--ds-bg);
+  }
+  .inner { height: auto; max-height: none; overflow: visible; padding-block: 0; display: block; }
+  .dwell { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    position: static;
+    height: auto;
+    overflow: visible;
+    background: var(--ds-bg);
+  }
+  .inner { height: auto; max-height: none; overflow: visible; display: block; transform: none !important; opacity: 1 !important; }
+  .dwell { display: none; }
+}
+
+/* The shared containing block every sticky scene sticks within. Its height is
+   the sum of the scenes, which is what lets each one stay pinned while the
+   next travels over it. */
+.stack { position: relative; }

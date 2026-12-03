@@ -1,0 +1,82 @@
+/* The pipeline says what happens during a session; the allocation band beside
+   it says what that costs the machine it runs on. Same subject, two registers. */
+.layout { display: grid; gap: 2.5rem; align-items: start; }
+
+.pipeline { display: grid; gap: 0; }
+
+.stage {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.5rem 0.5rem;
+  padding-block: 1.125rem;
+}
+
+.rail { grid-row: span 2; position: relative; display: flex; justify-content: center; }
+
+.railDot {
+  position: absolute;
+  top: 0.4375rem;
+  width: 9px;
+  height: 9px;
+  border: var(--ds-border-w) solid var(--signal);
+  border-radius: var(--ds-radius);
+  background: var(--ink-000);
+}
+
+.railLine {
+  position: absolute;
+  top: 1.25rem;
+  bottom: -1.125rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.stage:last-child .railLine { display: none; }
+
+.head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+
+.stageTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-hi);
+}
+
+.state {
+  min-width: 3.5rem;
+  padding: 0.125rem 0.5rem;
+  border: var(--ds-border-w) solid var(--line);
+  border-radius: var(--ds-radius);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-lo);
+  transition: color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+
+/* The accents keep their sitewide meaning: signal = live, exec = confirmed. */
+.state[data-state='ARMED'], .state[data-state='SENT'] { color: var(--signal); border-color: color-mix(in srgb, var(--signal) 45%, transparent); }
+.state[data-state='ACK'], .state[data-state='OK'] { color: var(--exec); border-color: color-mix(in srgb, var(--exec) 45%, transparent); }
+
+.stageBody {
+  grid-column: 2;
+  max-width: var(--measure);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-mid);
+}
+
+@media (min-width: 64rem) {
+  .layout { grid-template-columns: 1.35fr 1fr; gap: 3.5rem; }
+  .aside { position: sticky; top: 0; }
+}
+
+/* The three-column stage row only earns its keep once the left column is wide
+   enough for the body copy to keep a reasonable measure. */
+@media (min-width: 80rem) {
+  .stage { grid-template-columns: 2.5rem 14rem 1fr; align-items: baseline; }
+  .stageBody { grid-column: 3; padding-left: 2rem; }
+  .head { align-items: baseline; }
+}

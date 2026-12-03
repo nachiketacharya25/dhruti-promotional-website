@@ -1,0 +1,46 @@
+.layout { display: grid; gap: 3rem; align-items: start; }
+
+.aside { display: grid; gap: 2rem; align-content: start; }
+
+.note {
+  max-width: 30ch;
+  padding-left: 1.25rem;
+  border-left: calc(var(--ds-border-w) * 2) solid var(--signal);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+.direct { display: grid; gap: 0.375rem; margin: 0; }
+.direct dd { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--text-hi); }
+.direct a { transition: color var(--dur-fast) var(--ease-out); }
+.direct a:hover, .direct a:focus-visible { color: var(--signal); }
+
+.formWrap { padding-top: 0.25rem; }
+
+@media (min-width: 64rem) {
+  .layout { grid-template-columns: 1fr 1.4fr; gap: 5rem; }
+}
+
+@media (min-width: 64rem) and (max-height: 56rem) {
+  .layout { gap: 3rem; }
+  .aside { gap: 1.25rem; }
+  .direct dd { margin-bottom: 0.5rem; }
+  .note { font-size: 0.875rem; line-height: 1.55; }
+}
+
+@media (min-width: 64rem) and (max-height: 46rem) {
+  .layout { gap: 2.5rem; }
+  /* The note is the SEBI positioning line — "we do not provide strategies,
+     signals or investment advice". It shrinks, it never disappears. */
+  .note { font-size: 0.8125rem; line-height: 1.45; padding-left: 0.875rem; }
+}
+
+/* Contact carries a two-column form and is the tallest scene, so it starts
+   compressing earlier than the rest — a 900px window sat just above the 56rem
+   step and overflowed by ~17px with no compression applied at all. */
+@media (min-width: 64rem) and (max-height: 60rem) {
+  .layout { gap: 2.75rem; }
+  .aside { gap: 1rem; }
+  .direct dd { margin-bottom: 0.375rem; }
+}

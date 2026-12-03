@@ -1,0 +1,61 @@
+.layout { display: grid; gap: 2rem; align-items: stretch; }
+
+.figure {
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  /* space-between so the two panels agree on their rules and captions even
+     though one carries a legend and the other does not. */
+  align-content: space-between;
+  padding: 1.5rem clamp(1rem, 2.5vw, 1.75rem);
+  border: var(--ds-border-w) solid var(--line);
+  border-radius: var(--ds-radius);
+  background: var(--ink-050);
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.875rem;
+  border-bottom: var(--ds-border-w) solid var(--line);
+}
+
+/* Reads the pair as a sequence without numbering it. */
+.step {
+  font-size: calc(0.625rem * var(--ds-type-scale));
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: var(--ds-label-case);
+  color: var(--text-lo);
+}
+
+.caption { margin: 0; font-size: 0.75rem; line-height: 1.6; color: var(--text-lo); }
+
+.copy { display: grid; gap: 1.25rem; align-content: start; }
+
+.body { margin: 0; max-width: var(--measure); font-size: 0.9375rem; line-height: 1.75; color: var(--text-mid); }
+
+.disclaimer {
+  margin: 0;
+  max-width: var(--measure);
+  padding-left: 1.25rem;
+  border-left: calc(var(--ds-border-w) * 2) solid var(--attn);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-lo);
+}
+
+/* Charts pair up first; the explanation drops below them. */
+@media (min-width: 48rem) {
+  .layout { grid-template-columns: 1fr 1fr; gap: 1.75rem 2rem; }
+  .copy { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 1.25rem 2.5rem; }
+  .disclaimer { grid-column: 1 / -1; }
+}
+
+/* Wide: input, structure and explanation sit on one line. */
+@media (min-width: 80rem) {
+  .layout { grid-template-columns: 1fr 1fr 0.9fr; gap: 2.25rem; }
+  .copy { grid-column: auto; grid-template-columns: 1fr; gap: 1.25rem; }
+  .disclaimer { grid-column: auto; }
+}

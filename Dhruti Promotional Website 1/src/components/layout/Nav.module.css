@@ -1,0 +1,145 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  border-bottom: var(--ds-border-w) solid transparent;
+  transition: background-color var(--dur-mid) var(--ease-out),
+              border-color var(--dur-mid) var(--ease-out),
+              backdrop-filter var(--dur-mid) var(--ease-out);
+}
+
+.nav[data-scrolled] {
+  background: color-mix(in srgb, var(--ink-000) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.brand { display: inline-flex; align-items: center; }
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-hi);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Live section readout. */
+.index {
+  display: none;
+  align-items: baseline;
+  gap: 0.625rem;
+  margin: 0;
+  opacity: 0;
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+.index[data-visible] { opacity: 1; }
+
+.indexNum { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; color: var(--signal); }
+.indexLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+}
+
+.links { display: none; margin-left: auto; gap: 2rem; }
+
+.link {
+  position: relative;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-mid);
+  transition: color var(--dur-fast) var(--ease-out);
+  padding-block: 0.5rem;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.link:hover, .link:focus-visible { color: var(--text-hi); }
+.link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+
+/* The current section's link keeps its rule drawn. Without this the nav told
+   you nothing about where you were — the margin index carried all of it. */
+.link[data-current] { color: var(--text-hi); }
+.link[data-current]::after { transform: scaleX(1); }
+
+.link:active { color: var(--ds-accent); }
+
+.cta {
+  display: none;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: var(--ds-border-w) solid var(--line-strong);
+  border-radius: var(--ds-radius);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-hi);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+
+.cta:hover, .cta:focus-visible { border-color: var(--ds-accent); background: var(--ds-accent-soft); }
+.cta:active { transform: translateY(1px); }
+
+.brand { transition: opacity var(--dur-fast) var(--ease-out); }
+.brand:hover, .brand:focus-visible { opacity: 0.72; }
+
+/* Mobile toggle */
+.toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+  margin-right: -0.5rem;
+}
+
+.toggleBars { display: grid; gap: 5px; width: 20px; }
+.toggleBars i { display: block; height: 1px; background: var(--text-hi); }
+
+@media (min-width: 64rem) {
+  .index { display: flex; }
+  .links { display: flex; }
+  .cta { display: inline-flex; }
+  .toggle { display: none; }
+  .links { margin-left: auto; }
+}
+
+@media (min-width: 64rem) {
+  /* Push the readout away from the wordmark without a spacer element. */
+  .index { margin-left: 2.5rem; }
+}

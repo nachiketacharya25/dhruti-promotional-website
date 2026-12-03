@@ -1,0 +1,37 @@
+/* The legal pages have no canvas: the walnut ground is the whole page. Running
+   text is mixed case (.t-prose) — headings stay in the system's uppercase. */
+.page {
+  min-height: 100svh;
+  padding-block: calc(var(--nav-h) + 3rem) 5rem;
+}
+
+.back {
+  display: inline-block;
+  padding-block: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  border-bottom: 1px dashed transparent;
+}
+.back:hover { border-bottom-color: var(--color-warm-cream); }
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+  padding-block: 2.5rem 3rem;
+  border-bottom: 1px dashed var(--color-cork-border);
+}
+
+.intro { color: var(--color-cream-muted); }
+
+.body { max-width: 48rem; }
+
+.section {
+  display: grid;
+  gap: 1rem;
+  padding-block: 2.25rem;
+  border-bottom: 1px dashed var(--color-cork-border);
+}
+
+.paras { display: grid; gap: 1rem; }

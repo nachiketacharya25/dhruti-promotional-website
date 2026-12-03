@@ -1,0 +1,63 @@
+/* Deliberately not fixed: this direction treats the nav as the first element
+   of the composition rather than persistent chrome floating above it. */
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: var(--gutter) var(--gutter) 0;
+  /* This direction fills the page ground with the accent, so the nav sits on a
+     saturated field rather than on a surface. */
+  color: var(--ds-text-on-accent);
+}
+
+.inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 3px solid currentColor;
+}
+
+.brand {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.links { display: none; margin-left: auto; gap: 1.5rem; align-items: flex-end; }
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: inherit;
+  transition: opacity 90ms steps(2, end);
+}
+
+.link:hover, .link:focus-visible { opacity: 0.6; }
+
+.num { font-size: 0.5625rem; font-weight: 500; opacity: 0.65; }
+
+.toggle {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 64rem) {
+  .links { display: flex; }
+  .toggle { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .link { transition: none; } }

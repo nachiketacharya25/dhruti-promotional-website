@@ -1,0 +1,43 @@
+/* ============================================================
+   FONT SELECTION
+
+   `--ds-font` is the only thing the rest of the site reads. Switching is a
+   single attribute change on <html>, so no component re-renders and nothing
+   reflows beyond the text itself.
+
+   Each stack ends in the previous default so a font that fails to load
+   degrades to something with comparable metrics rather than to Times.
+   ============================================================ */
+
+:root,
+:root[data-font='inter'] {
+  --ds-font: var(--font-inter), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+:root[data-font='geist'] {
+  --ds-font: var(--font-geist), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+:root[data-font='roboto'] {
+  --ds-font: var(--font-roboto), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+:root[data-font='ibm-plex-sans'] {
+  --ds-font: var(--font-ibm-plex-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+:root[data-font='manrope'] {
+  --ds-font: var(--font-manrope), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Liberation Serif is metric-compatible with Times New Roman and is the
+   default serif on most Linux desktops. */
+:root[data-font='times'] {
+  --ds-font: 'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif;
+  /* Serif text needs a touch more size and looser tracking to hold the same
+     optical weight as the grotesques; without this the whole page reads small. */
+  --ds-type-scale: 1.04;
+  --ds-tracking-display: -0.02em;
+  --ds-tracking-section: -0.015em;
+  --ds-tracking-label: 0.14em;
+}

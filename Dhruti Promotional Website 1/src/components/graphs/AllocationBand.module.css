@@ -1,0 +1,140 @@
+.wrap { display: grid; gap: 1rem; }
+
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+
+.caption { font-size: 0.75rem; line-height: 1.5; color: var(--text-lo); }
+
+/* ---- band ----------------------------------------------------------- */
+
+.band {
+  display: flex;
+  width: 100%;
+  height: 3.5rem;
+  border: var(--ds-border-w) solid var(--line);
+  border-radius: var(--ds-radius);
+  overflow: hidden;
+  background: var(--ink-050);
+}
+
+.segment {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  /* Cut in the page's own ground rather than a hairline: a border at --line
+     weight disappeared against the fills and the band read as one bar. */
+  border-left: 2px solid var(--ink-000);
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.segment:first-child { border-left: 0; }
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: var(--ds-chart-1);
+  opacity: var(--step, 0.4);
+  transition: opacity 220ms ease, background-color 220ms ease;
+}
+
+/* Reserved headroom is drawn as ruled-off space rather than filled: it is
+   capacity held back, and a solid block would claim it is in use. */
+.segment[data-reserved] .fill {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ds-border-strong) 0 1px,
+    transparent 1px 7px
+  );
+  opacity: 0.9;
+}
+
+.segment[data-active] .fill { opacity: calc(var(--step, 0.4) + 0.36); }
+.segment[data-reserved][data-active] .fill { opacity: 1; }
+
+/* A hairline at each boundary that lifts on selection — the band's only
+   response other than the fill, so hover stays quiet. */
+.tick {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ds-chart-1);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.segment[data-active] .tick { transform: scaleX(1); }
+
+.segment:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: -2px; }
+
+.legendItem:active { transform: translateY(1px); }
+.legendItem { transition: color 200ms ease, transform var(--dur-fast) var(--ease-out); }
+
+/* ---- legend --------------------------------------------------------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: calc(0.6875rem * var(--ds-type-scale));
+  letter-spacing: 0.06em;
+  color: var(--text-lo);
+  transition: color 200ms ease;
+}
+
+.legendItem[data-active] { color: var(--text-hi); }
+
+.swatch {
+  width: 14px;
+  height: 8px;
+  flex: none;
+  background: var(--ds-chart-1);
+  opacity: var(--step, 0.4);
+  transition: opacity 200ms ease;
+}
+
+.legendItem[data-active] .swatch { opacity: 1; }
+
+.legendItem[data-reserved] .swatch {
+  background: repeating-linear-gradient(-45deg, var(--ds-border-strong) 0 1px, transparent 1px 5px);
+  box-shadow: inset 0 0 0 1px var(--line);
+  opacity: 1;
+}
+
+/* ---- readout -------------------------------------------------------- */
+
+.detail {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+.detailLabel { color: var(--text-hi); font-weight: 600; margin-right: 0.5ch; }
+.detailLabel::after { content: ' —'; color: var(--text-lo); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fill, .tick, .legendItem, .swatch { transition: none; }
+}

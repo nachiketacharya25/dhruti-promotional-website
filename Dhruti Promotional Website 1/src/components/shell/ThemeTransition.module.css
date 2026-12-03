@@ -1,0 +1,17 @@
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  pointer-events: none;
+  background: var(--ds-bg);
+  opacity: 0;
+  /* Both duration and easing come from the incoming theme, so the wipe carries
+     that direction's motion character rather than a fixed house animation. */
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+
+.cover[data-covering] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover { display: none; }
+}

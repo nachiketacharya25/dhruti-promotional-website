@@ -1,0 +1,19 @@
+/* Opaque, so the fixed canvas behind the page is covered as it passes. */
+.banner {
+  overflow: hidden;
+  /* The right padding cancels the tracking that trails the last letter, which
+     would otherwise push the word off centre. */
+  padding: 0.13em 0.05em 0.09em 0;
+  background: var(--color-ink-black);
+  color: var(--color-parchment);
+  font-family: var(--font-display);
+  font-weight: 900;
+  /* 446px is the reference's ceiling; below it the word scales so that any
+     length fills the width without wrapping. */
+  font-size: min(27.875rem, calc(125vw / var(--n)));
+  line-height: 0.73;
+  letter-spacing: -0.05em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

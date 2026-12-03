@@ -1,0 +1,18 @@
+/* Fixed behind the whole stack. z-index 0 with the scenes at 1, so a scene
+   clearing its background reveals this rather than flat black. */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 50% 45%, color-mix(in srgb, var(--ds-accent) 10%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 88% 55%, color-mix(in srgb, var(--ds-accent-2) 7%, transparent), transparent 70%);
+}
+
+.field canvas { display: block; }

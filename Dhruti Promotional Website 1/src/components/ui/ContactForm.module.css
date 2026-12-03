@@ -1,0 +1,144 @@
+.form { display: grid; gap: 1.5rem; }
+
+.row { display: grid; gap: 1.5rem; }
+
+.field { display: grid; gap: 0.5rem; }
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+}
+
+.optional { text-transform: none; letter-spacing: 0.02em; font-weight: 400; }
+
+.input {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  background: var(--ink-050);
+  border: var(--ds-border-w) solid var(--line);
+  border-radius: var(--ds-radius);
+  border-radius: var(--ds-radius);
+  color: var(--text-hi);
+  font: inherit;
+  font-size: 0.9375rem;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+  appearance: none;
+}
+
+.input:hover { border-color: var(--line-strong); }
+.input:focus { border-color: var(--signal); outline: none; background: var(--ink-100); }
+.input:focus-visible { outline: none; }
+
+/* Keep the native arrow legible against the dark field. */
+select.input {
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-lo) 50%),
+                    linear-gradient(135deg, var(--text-lo) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+
+select.input option { background: var(--ink-050); color: var(--text-hi); }
+
+.textarea { resize: vertical; min-height: 9rem; line-height: 1.6; }
+
+.hint { font-size: 0.8125rem; line-height: 1.5; color: var(--text-lo); }
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.75rem;
+  background: var(--text-hi);
+  color: var(--ink-000);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.submit:hover:not(:disabled), .submit:focus-visible:not(:disabled) { background: var(--ds-accent); color: var(--ds-text-on-accent); }
+.submit:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.status { font-size: 0.875rem; color: var(--attn); }
+
+.unconfigured {
+  padding: 0.875rem 1rem;
+  border: var(--ds-border-w) solid color-mix(in srgb, var(--attn) 40%, transparent);
+  border-radius: var(--ds-radius);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-mid);
+}
+
+.unconfigured a { color: var(--attn); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- success ---------- */
+
+.result {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem;
+  border: var(--ds-border-w) solid color-mix(in srgb, var(--exec) 40%, transparent);
+  border-radius: var(--ds-radius);
+  background: color-mix(in srgb, var(--exec) 7%, transparent);
+}
+
+.resultMark { flex: none; width: 9px; height: 9px; margin-top: 0.4375rem; background: var(--exec); }
+
+.resultText { font-size: 1rem; line-height: 1.6; color: var(--text-hi); }
+
+@media (min-width: 48rem) {
+  .row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 64rem) and (max-height: 56rem) {
+  /* Absorbs the extra height a 2px-border theme adds across four field rows. */
+  .form { gap: 0.75rem; }
+  .row { gap: 0.875rem; }
+  .textarea { min-height: 4.75rem; }
+  .submit { min-height: 2.75rem; }
+  .field { gap: 0.25rem; }
+}
+
+@media (min-width: 64rem) and (max-height: 45rem) {
+  .textarea { min-height: 4rem; }
+  .hint { display: none; }
+}
+
+@media (min-width: 64rem) and (max-height: 46rem) {
+  .form { gap: 0.75rem; }
+  .row { gap: 0.875rem; }
+  .input { padding: 0.5rem 0.75rem; }
+  .submit { min-height: 2.5rem; }
+}
+
+@media (min-width: 64rem) and (max-height: 60rem) {
+  .form { gap: 1rem; }
+  .row { gap: 1rem; }
+  .textarea { min-height: 5rem; }
+  .hint { font-size: 0.75rem; }
+}

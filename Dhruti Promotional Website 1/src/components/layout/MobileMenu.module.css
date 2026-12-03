@@ -1,0 +1,101 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gutter) 2rem;
+  background: var(--ink-000);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-1.5rem);
+  transition: opacity var(--dur-mid) var(--ease-out),
+              transform var(--dur-mid) var(--ease-out),
+              visibility var(--dur-mid);
+}
+
+.overlay[data-open] { visibility: visible; opacity: 1; transform: none; }
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  border-bottom: var(--ds-border-w) solid var(--line);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.625rem;
+  color: var(--text-hi);
+  cursor: pointer;
+}
+
+.links { display: flex; flex-direction: column; padding-block: 2rem; }
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: var(--ds-border-w) solid var(--line);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-hi);
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+.overlay[data-open] .link {
+  animation: reveal var(--dur-mid) var(--ease-out) forwards;
+  animation-delay: calc(60ms * var(--i) + 80ms);
+}
+
+@keyframes reveal { to { opacity: 1; transform: none; } }
+
+.linkIndex {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--signal);
+}
+
+.foot { margin-top: auto; display: grid; gap: 1.5rem; }
+
+.footCta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  background: var(--text-hi);
+  color: var(--ink-000);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--text-lo);
+}
+
+.legal a:hover, .legal a:focus-visible { color: var(--text-hi); }
+
+@media (min-width: 64rem) { .overlay { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay { transition: opacity 0.01ms, visibility 0.01ms; transform: none; }
+  .overlay[data-open] .link { animation: none; opacity: 1; transform: none; }
+}

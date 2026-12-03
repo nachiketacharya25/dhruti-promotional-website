@@ -1,0 +1,21 @@
+.rail {
+  display: none;
+  position: fixed;
+  top: 50%;
+  right: 0.875rem;
+  z-index: 50;
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (min-width: 80rem) {
+  .rail { display: block; }
+}

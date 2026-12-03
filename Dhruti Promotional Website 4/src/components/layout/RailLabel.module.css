@@ -1,0 +1,21 @@
+/* A running head, turned on its side down the right margin. */
+.rail {
+  display: none;
+  position: fixed;
+  top: 50%;
+  right: 0.875rem;
+  z-index: 50;
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+  font-size: var(--text-micro);
+  line-height: 1;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (min-width: 80rem) {
+  .rail { display: block; }
+}

@@ -1,0 +1,109 @@
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.copy { display: grid; gap: 1.25rem; justify-items: start; }
+
+.eyebrow {
+  padding: 0.3125rem 0.75rem;
+  background: var(--ds-accent-3);
+  color: var(--ds-text-on-accent-3);
+  border: 2px solid var(--ds-text);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* The headline is set twice and offset — the era's hard drop shadow, done with
+   real type rather than a filter so it stays crisp at every size. */
+.headline {
+  position: relative;
+  font-size: clamp(2.5rem, 6.4vw, 5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-transform: uppercase;
+  max-width: 14ch;
+}
+
+.headlineShadow {
+  position: absolute;
+  inset: 0;
+  transform: translate(5px, 5px);
+  color: var(--ds-accent);
+  -webkit-text-stroke: 2px var(--ds-text);
+  z-index: 0;
+}
+
+.headlineFace {
+  position: relative;
+  z-index: 1;
+  color: var(--ds-surface);
+  -webkit-text-stroke: 2px var(--ds-text);
+}
+
+.lede {
+  max-width: 42ch;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--ds-text-muted);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+
+/* Retro interface controls: fully rounded, thick outline, hard shadow. */
+.pill, .pillGhost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0 1.5rem;
+  border: 2px solid var(--ds-text);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--ds-text);
+  transition: transform var(--dur-fast) steps(3, end),
+              box-shadow var(--dur-fast) steps(3, end);
+}
+
+.pill { background: var(--ds-accent); color: var(--ds-text-on-accent); }
+.pillGhost { background: var(--ds-surface); color: var(--ds-text); }
+
+/* Stepped, not eased — the motion language is snappy rather than smooth. */
+.pill:hover, .pillGhost:hover,
+.pill:focus-visible, .pillGhost:focus-visible {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ds-text);
+}
+
+/* ---------- illustration ---------- */
+
+.art { display: flex; justify-content: center; }
+.svg { width: 100%; max-width: 26rem; height: auto; overflow: visible; }
+
+.clouds { fill: var(--ds-surface); stroke: var(--ds-text); stroke-width: 2.5; }
+
+.arc {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.spark { animation: spin 9s steps(8, end) infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; }
+  .svg { max-width: 30rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark { animation: none; }
+  .pill, .pillGhost { transition: none; }
+}

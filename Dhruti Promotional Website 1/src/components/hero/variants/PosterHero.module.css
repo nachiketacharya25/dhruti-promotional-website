@@ -1,0 +1,104 @@
+.hero {
+  width: 100%;
+  padding: var(--gutter);
+  padding-top: calc(var(--nav-h) + 1rem);
+}
+
+/* The inset block on a flat saturated ground — the reference's outer move. */
+.block {
+  background: var(--ds-surface);
+  border: 3px solid var(--ds-text);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+/* ---------- headline ---------- */
+
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  /* Extreme scale: the headline is the composition, not a label above it. */
+  font-size: clamp(2.75rem, 11vw, 9rem);
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0;
+}
+
+.solid { color: var(--ds-text); }
+
+/* Outline only — no fill. The two halves read as one word split by treatment. */
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ds-text);
+}
+
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 3px solid var(--ds-text);
+  padding-top: 0.875rem;
+}
+
+.subText {
+  font-size: clamp(0.875rem, 1.6vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ds-text);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--ds-text);
+  border-radius: 999px;
+  color: var(--ds-text);
+  flex: none;
+  transition: background-color 90ms steps(2, end), color 90ms steps(2, end);
+}
+
+.arrow:hover, .arrow:focus-visible { background: var(--ds-text); color: var(--ds-surface); }
+
+/* ---------- lower register ---------- */
+
+.lower { display: grid; gap: 1.25rem 2rem; align-items: start; }
+
+.list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; align-content: start; }
+
+/* Underlined raw text, straight from the reference's index columns. */
+.list li {
+  padding: 0.3125rem 0;
+  border-bottom: 1px solid var(--ds-accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ds-accent);
+}
+
+.lede {
+  max-width: 34ch;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ds-text-muted);
+}
+
+.slab { border: 2px solid var(--ds-text); aspect-ratio: 16 / 10; overflow: hidden; }
+.slabArt { width: 100%; height: 100%; }
+
+@media (min-width: 48rem) {
+  .lower { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .lower { grid-template-columns: 1fr 1fr 1.1fr 1.4fr; gap: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow { transition: none; }
+}

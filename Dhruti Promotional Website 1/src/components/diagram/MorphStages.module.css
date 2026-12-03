@@ -1,0 +1,30 @@
+.svg { width: 100%; height: auto; }
+
+.stage {
+  opacity: 0;
+  transform-origin: 50% 50%;
+  transform: scale(0.96);
+  transition: opacity var(--dur-mid) var(--ease-out),
+              transform var(--dur-mid) var(--ease-out);
+}
+
+.svg[data-active='0'] .stage[data-stage='0'],
+.svg[data-active='1'] .stage[data-stage='1'],
+.svg[data-active='2'] .stage[data-stage='2'],
+.svg[data-active='3'] .stage[data-stage='3'],
+.svg[data-active='4'] .stage[data-stage='4'] {
+  opacity: 1;
+  transform: none;
+}
+
+.pulse { animation: pulse 2.4s var(--ease-in-out) infinite; transform-origin: 170px 128px; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { transition: opacity 0.01ms; transform: none; }
+  .pulse { animation: none; }
+}

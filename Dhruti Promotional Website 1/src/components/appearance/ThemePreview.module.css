@@ -1,0 +1,66 @@
+/* Each preview renders inside its own theme scope, so the tokens it reads are
+   that theme's — under whichever palette is currently active. */
+.preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--p-bg);
+  border: 1px solid var(--p-border-strong);
+  border-radius: 0;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 22%;
+  padding: 0 4px;
+  background: var(--p-surface);
+  border-bottom: 1px solid var(--p-border);
+}
+
+.dot { width: 4px; height: 4px; background: var(--p-accent-3); }
+.bar { width: 40%; height: 2px; background: var(--p-accent); border-radius: 999px; }
+
+.body { position: relative; display: grid; gap: 3px; padding: 6px; height: 78%; align-content: start; }
+
+/* Display weight and tracking are visible even at this size. */
+.head { width: 62%; height: 7px; background: var(--p-text); opacity: 0.92; }
+/* Density shows as display weight, one of the things a name cannot convey. */
+.head[data-weight='high'] { height: 9px; width: 72%; }
+.head[data-weight='low'] { height: 5px; width: 54%; }
+
+.line { width: 78%; height: 2px; background: var(--p-text); opacity: 0.32; }
+.line[data-short] { width: 52%; }
+
+/* The object reads as that theme's geometry: a hard block, a soft panel, a
+   framed window, an isometric bar. */
+.object {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 34%;
+  height: 46%;
+  background: var(--p-accent);
+}
+
+.preview[data-surface='block'] .object { background: none; border: 2px solid var(--p-text); }
+.preview[data-surface='glass'] .object { opacity: 0.55; border: 1px solid var(--p-border-strong); }
+.preview[data-surface='window'] .object { border: 2px solid var(--p-text); box-shadow: 2px 2px 0 var(--p-text); }
+.preview[data-surface='paper'] .object { background: none; border-top: 2px solid var(--p-text); border-bottom: 1px solid var(--p-border-strong); }
+.preview[data-surface='terminal'] .object { background: none; border: 1px solid var(--p-accent); }
+.preview[data-surface='rule'] .object { background: none; border-top: 2px solid var(--p-text); }
+.preview[data-surface='soft'] .object { opacity: 0.7; }
+.preview[data-surface='module'] .object { box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-accent) 40%, transparent); }
+
+/* Radius language per direction, so soft and hard themes are separable. */
+.preview[data-surface='glass'], .preview[data-surface='glass'] .object { border-radius: 4px; }
+.preview[data-surface='soft'] .object { border-radius: 6px; }
+.preview[data-surface='window'] { border-radius: 3px; }
+
+/* Framed directions show their outer chrome. */
+.preview[data-scroll='framed'] { box-shadow: inset 0 0 0 3px var(--p-accent-3); }
+
+.pill { width: 34%; height: 5px; border-radius: 999px; background: var(--p-accent); opacity: 0.8; }
